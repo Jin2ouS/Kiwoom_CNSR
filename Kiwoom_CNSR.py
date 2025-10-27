@@ -17,9 +17,11 @@ ACCESS_TOKEN = get_token()
 # 실행 파일 기준 디렉토리로 저장 경로 지정
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SCRIPT_NAME = os.path.splitext(os.path.basename(__file__))[0]
-TODAY = datetime.now().strftime("%Y%m%d")
-FILE_NAME = f"{SCRIPT_NAME}_{TODAY}.txt"
-FILE_PATH_NAME = os.path.join(SCRIPT_DIR, FILE_NAME)
+
+# TODAY = datetime.now().strftime("%Y%m%d")
+TODAY = datetime.now().strftime("%Y%m")
+LOGFILE_NAME = f"{SCRIPT_NAME}_{TODAY}.txt"
+LOGFILE_PATH_NAME = os.path.join(SCRIPT_DIR, LOGFILE_NAME)
 
 
 
@@ -271,11 +273,11 @@ class WebSocketClient:
                     print(output)
 
                     # ✅ 결과 파일 저장
-                    with open(FILE_PATH_NAME, "a", encoding="utf-8") as f:
+                    with open(LOGFILE_PATH_NAME, "a", encoding="utf-8") as f:
                         f.write(output)
                         f.write("\n" + "=" * 80 + "\n")
 
-                    print(f"\n💾 결과가 '{FILE_PATH_NAME}' 파일로 저장되었습니다.")
+                    print(f"\n💾 결과가 '{LOGFILE_PATH_NAME}' 파일로 저장되었습니다.")
 
 
 
